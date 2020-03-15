@@ -55,7 +55,36 @@ a-map; # -> [key: "value"]
 values are accessed with `map:key`
   e.g. `my-map:key2 # -> "pair2"`
 
-TODO: FUNCTIONS
+# **Functions**
+  Generic functions are denoted by `{ function_body }`, and Function calls are denoted by `{ function_body }( parameters )`
+
+  Note that if a generic function is assigned to a variable, it can be called as `function_name( parameters )`.
+
+  It's important to keep in mind that any parentheses after a function will be interpreted as a function call, and thus will try to evaluate. Any function without parentheses will be interpreted as a function datatype.
+
+# **Function Parameters**
+  Parameters in Ferret can have two forms: named and unnamed.
+
+  Named parameters take the form of `(a b) > { function_body }`, whereas unnamed parameters can be used as `{ @1 @2 @3 ...}` where @n represents the nth parameter given to the function.
+
+  e.g.
+```
+(a) > {*(2 a)} (2) # -> 4 # generic function 1
+# or...
+{*(2 @1)} (2) # -> 4 # generic function 2
+
+f (a b) > {
+  +(*(a b) 45)
+} # a named function, f, that adds 45 to the product of two numbers
+# or...
+f {
+  +(*(@1 @2) 45)
+} # a function with unnamed parameters
+
+f(15 2) # -> 75
+
+```
+
 
 # **Default Functions:**
   operators: `+, -, *, /, <, >, <=, >=, =, !=, ^`\
