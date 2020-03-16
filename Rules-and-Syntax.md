@@ -30,7 +30,7 @@ _namespaces are represented in the interpreter as a map, and are copied within f
 
 # **Lists/Maps:**
 
-lists are written as []\
+lists are written as `[]`\
   e.g. 
     `my-list [0 1 2 3]; # a list of 0, 1, 2, 3`
   
@@ -40,7 +40,7 @@ and are accessed with `list:index`\
 my-list:3 # -> 3
 ["dog" "carrot" "orange"]:2 # -> "orange"
 ```
-maps are written as [:], and should be used (for now) in place of OOP.\
+maps are written as `[:]`, and should be used (for now) in place of OOP.\
   Entries are written as alternating keys and pairs
 
   e.g.
