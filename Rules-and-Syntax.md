@@ -45,7 +45,7 @@ maps are written as `[:]`, and should be used (for now) in place of OOP.\
 
   e.g.
 ```
-my-map [:key1 "pair1" :key2 "pair2"]; # the colons are what differentiates a map from a list # empty maps can be made with [:]
+my-map [key1: "pair1" key2: "pair2"]; # the colons are what differentiates a map from a list # empty maps can be made with [:]
 
 a-map [:];
 a-map << key: "value";
