@@ -1,5 +1,7 @@
 # **Special Characters**
 
+# ***remember to use .equals always >:-(***
+
 `#` - a comment\
 `{}` - denotes a generic function, see generic function description\
 `[a b]` - denotes a list\
