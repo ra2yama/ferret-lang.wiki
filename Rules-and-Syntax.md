@@ -1,34 +1,31 @@
 # **Special Characters**
 
-# ***remember to use .equals always >:-(***
-
 `#` - a comment\
 `{}` - denotes a generic function, see generic function description\
 `[a b]` - denotes a list\
 `[a: b]` - denotes a map, see maps\
-`()` - denote parameters to a function
+`()` - denotes parameters and arguments to a function
 
-_Operators are normal functions_
+_Operators are treated as normal functions, added to the initial global namespace_
 
-_spaces separate items in a list/parameters_
-_all lines followed by a semicolon ';'_
+_spaces separate items in a list/parameters_ \
+_all lines should be followed by a semicolon ';'_
 
 # **Variables**
 
 Types: booleans, numbers, strings, functions, lists, maps
 
-setting/mutating variables is done by saying:\
+setting/mutating variables is done with the syntax:\
   `var_name var_value;`
   
    e.g.
 ```
 a 1; # creates a new variable a, set to 1 # this gets added to the local namespace
-b a; # b = a
+b a; # b = a # = 1
 b +(a b); # b = a + b # -> 2
 ```
 
-_namespaces are represented in the interpreter as a map, and are copied within functions and classes_
-  _parent namespace? child namespace?_
+_For more information on how scoping and namespaces are handled, see namespaces_
 
 # **Lists/Maps:**
 
@@ -42,6 +39,17 @@ and are accessed with `list:index`\
 my-list:3 # -> 3
 ["dog" "carrot" "orange"]:2 # -> "orange"
 ```
+
+both maps and lists can be added to with the `<<` operator
+
+e.g.
+
+```
+my-list [0 1 2];
+my-list << 48; # add 3 to the list # [0 1 2 48]
+my-list:3; # -> 48
+```
+
 maps are written as `[:]`, and should be used (for now) in place of OOP.\
   Entries are written as alternating keys and pairs
 
@@ -71,7 +79,7 @@ values are accessed with `map:key`
 
   e.g.
 ```
-(a) > {*(2 a)} (2) # -> 4 # generic function 1
+(a) > {*(2 a)} (2) # -> 4 # generic function 1 # note that since parentheses appear after the function body, this is a function call
 # or...
 {*(2 @1)} (2) # -> 4 # generic function 2
 
@@ -87,10 +95,34 @@ f(15 2) # -> 75
 
 ```
 
+_arity mismatch errors will only appear if too few arguments are passed to a function that expects more, otherwise, the @1...@n will try to account for the excess_
 
-# **Default Functions:**
-  operators: `+, -, *, /, <, >, <=, >=, =, !=, ^`\
-    _operators serve as normal functions taking in two parameters_
+# **Scope and Namespaces**
+Scope works similarly to how you'd expect: when a function is created or called, it can still modify variables in its larger scope, but can also create local variables.
+\
+Additionally, if a function is defined inside a scope where the variable referenced doesn't exist, and it's called inside a scope where the variable does exist, it should reference the correct value.
+
+e.g.
+
+```
+f {
+print (a); # notice that a isn't a named parameter
+};
+
+g (a) > {
+  f(a);
+};
+
+g("hello") # -> hello
+
+# TODO: This could lead to issues with the @1...@n system, as the old maps will be checked before the new maps
+# maybe just iterate through the list of maps backwards?
+
+```
+
+# **Default Functions/Operators:**
+  standard functions: `+, -, *, /, <, >, <=, >=, =, !=, ^`\
+    _These aren't true operators._
 
   `value => function` e.g. ```a => {+(@1 2)} print # threading function that passes it along the chain, each feeding into the next```
 
