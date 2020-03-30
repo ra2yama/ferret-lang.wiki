@@ -1,3 +1,11 @@
+# **Whitespace and Line Endings**
+White space is ignored for the most part. All statements (except for function bodies) must end with a semicolon (`;`). Line breaks will also be interpreted as the end of a statement unless they are on the inside of a separator (`{}[]()`), in which case they will be ignored.
+
+# **Identifiers**
+Identifiers follow the pattern `[a-zA-Z|+|\\-|*|/|<|>|&|=|!|^|@]` as an initial character, whereafter they can also include numbers.
+
+*Technically, there are no reserved method or variable identifiers.* All pre-defined methods (`+ - not and ...`) are defined as NamedFunctions in an initial global namespace, and can be redefined if so desired (This is not advised).
+
 # **Special Characters**
 
 `#` - a comment\
@@ -9,7 +17,6 @@
 _Operators are treated as normal functions, added to the initial global namespace_
 
 _spaces separate items in a list/parameters_ \
-_all lines should be followed by a semicolon ';'_
 
 # **Variables**
 
@@ -68,6 +75,17 @@ values are accessed with `map:key`
 # **Functions**
   Generic functions are denoted by `{ function_body }`, and Function calls are denoted by `{ function_body }( parameters )`
 
+Because of first class functions, most functions can and should be assigned to variables.
+
+e.g.
+
+```
+f {}; # assigns a generic function to f
+f { +(@1 @2) }; # re assigns f to a generic function that returns the sum of the first two arguments given to it
+
+f(5 5); # -> 10
+```
+
   Note that if a generic function is assigned to a variable, it can be called as `function_name( parameters )`.
 
   It's important to keep in mind that any parentheses after a function will be interpreted as a function call, and thus will try to evaluate. Any function without parentheses will be interpreted as a function datatype.
@@ -96,6 +114,18 @@ f(15 2) # -> 75
 ```
 
 _arity mismatch errors will only appear if too few arguments are passed to a function that expects more, otherwise, the @1...@n will try to account for the excess_
+
+```
+f { +(@1 5) }; # a generic function that returns + 5 to the first parameter, but doesn't require anything else
+f(5 13 213 2013 201); # -> 10 # an error won't be produced, as all the parameters are satisfied
+
+g (a b) > {}; # despite having no variable references, this will still enforce two parameters upon call
+g(2); # -> an error will be produced, as the function expected two arguments, but was given one.
+g(2 5 35); # -> an error won't be produced, as all the parameters are satisfied
+
+g (a b) > { +(a b @3) };
+g(2 3); # will produce an error, because a third argument is referenced despite not being included in the parameters
+```
 
 # **Scope and Namespaces**
 Scope works similarly to how you'd expect: when a function is created or called, it can still modify variables in its larger scope, but can also create local variables.
