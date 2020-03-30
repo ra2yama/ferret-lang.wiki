@@ -1,1 +1,1 @@
-Welcome to the ferret-lang wiki!
+Welcome to the ferret-lang wiki! It's not complete.
