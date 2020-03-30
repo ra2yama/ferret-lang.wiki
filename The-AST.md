@@ -13,3 +13,5 @@ in fact, make eval take in a namespace, and when it's called in a sequence, pass
 not everything needs a namespace, only when it's called
 
 (maybe) have each function/sequence hold a list of Namespaces, so that the global can always modify and reference back to the same thing, while local don't have to be global \\
+
+change function calls to allow for References as function bodies (take an IValue that has to eval() to a Function)
