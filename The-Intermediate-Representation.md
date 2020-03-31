@@ -28,3 +28,5 @@ not everything needs a namespace, only when it's called~~
 ~~(maybe) have each function/sequence hold a list of Namespaces, so that the global can always modify and reference back to the same thing, while local don't have to be global~~ 
 
 change function calls to allow for References as function bodies (take an IValue that has to eval() to a Function)
+
+Do Namespaces never need to be stored?? Only passed down through the eval()???
