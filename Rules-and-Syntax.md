@@ -154,7 +154,11 @@ g("hello") # -> hello
   standard functions: `+, -, *, /, <, >, <=, >=, =, !=, ^`\
     _These aren't true operators._
 
-  `value => function` e.g. ```a => {+(@1 2)} print # threading function that passes it along the chain, each feeding into the next```
+True operators:
+
+  `value => (function function...)` e.g. ```a => ({+(@1 2)} print) # threading function that passes it along the chain, each feeding into the next```
+
+`(value...) -> (function function...)` e.g. ```(4) -> (add(list1) add(list2)) # adds literal 4 to list1 and list2``` passes the value through each separately and sequentially
 
   `list >>> {*(@1 @2)}` # accumulates a list (foldl) into one value
 
