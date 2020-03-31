@@ -30,3 +30,13 @@ not everything needs a namespace, only when it's called~~
 change function calls to allow for References as function bodies (take an IValue that has to eval() to a Function)
 
 Do Namespaces never need to be stored?? Only passed down through the eval()???
+
+order of things to implements in run engine:
+
+CONDITIONALS/RECURSION
+
+LISTS/MAPS
+
+OPERATORS
+
+LOOPS
