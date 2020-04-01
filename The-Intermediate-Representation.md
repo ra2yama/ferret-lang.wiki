@@ -40,3 +40,19 @@ LISTS/MAPS
 OPERATORS
 
 LOOPS
+
+also,
+
+run mutation checks:
+
+```
+my-var true;
+
+mutater (a-var) > {
+  a-var false;
+}
+
+mutater(my-var); # -> false
+
+my-var; # -> ??? hopefully false
+```
