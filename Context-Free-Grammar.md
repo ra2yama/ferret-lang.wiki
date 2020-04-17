@@ -6,7 +6,7 @@ expression -> definition | value ";" ;
 
 value -> primary | operation | IDENTIFIER | function | functionCall | collectionAccess | collectionCreate;
 
-definition -> IDENTIFIER value ";" ;
+definition -> (IDENTIFIER | collectionAccess) value ";" ;
 functionCall -> (IDENTIFIER | function) arguments ;
 function -> ("(" parameters? ")" ">")? block ;
 parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
