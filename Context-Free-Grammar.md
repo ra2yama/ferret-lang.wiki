@@ -1,3 +1,5 @@
+Parse (mentally) the below CFG like a regular expression.
+
 ```
 program -> expression* EOF;
 expression -> definition | value ";" ;
