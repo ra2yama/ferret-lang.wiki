@@ -18,7 +18,7 @@ collectionCreate -> ((functionCall | NUMBER | collectionAccess | IDENTIFIER) "..
 
 block -> "{" expression* "}" ;
 
-operation -> (primary | IDENTIFIER) collectionInsert ";" ;
+operation -> collectionInsert ";" ;
 primary -> boolean | NUMBER | STRING | collectionAccess | collectionCreate;
 
 collectionInsert -> (IDENTIFIER | collectionCreate | collectionAccess) "<<" (value) ";" ;
