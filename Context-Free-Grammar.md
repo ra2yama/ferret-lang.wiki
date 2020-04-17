@@ -7,9 +7,10 @@ expression -> definition | value ";" ;
 value -> functionCall | primary | operation | IDENTIFIER | function;
 
 definition -> (IDENTIFIER | collectionAccess) (value | collectionCreate) ";" ;
-functionCall -> (IDENTIFIER | function) parameters ;
+functionCall -> (IDENTIFIER | function) arguments ;
 function -> ("(" parameters? ")" ">")? block ;
-parameters ->
+parameters -> "(" (IDENTIFIER ("," IDENTIFIER)*)? ")"
+arguments -> "(" (value ("," value)*)? ")"
 
 collectionAccess -> (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
 collectionCreate -> ((functionCall | NUMBER | collectionAccess) "..." (functionCall | NUMBER | collectionAccess))
@@ -17,9 +18,10 @@ collectionCreate -> ((functionCall | NUMBER | collectionAccess) "..." (functionC
 
 block -> "{" expression* "}" ;
 
-operation -> (primary | IDENTIFIER) collectionAccess ";" ;
+operation -> (primary | IDENTIFIER) collectionInsert ";" ;
 primary -> boolean | NUMBER | STRING | collectionAccess | collectionCreate;
 
-boolean -> true | false ;
+collectionInsert -> (IDENTIFIER | collectionCreate | collectionAccess) "<<" (value) ";" ;
 
+boolean -> true | false ;
 ```
