@@ -9,8 +9,8 @@ value -> functionCall | primary | operation | IDENTIFIER | function;
 definition -> (IDENTIFIER | collectionAccess) (value | collectionCreate) ";" ;
 functionCall -> (IDENTIFIER | function) arguments ;
 function -> ("(" parameters? ")" ">")? block ;
-parameters -> "(" (IDENTIFIER ("," IDENTIFIER)*)? ")"
-arguments -> "(" (value ("," value)*)? ")"
+parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
+arguments -> "(" (value (" " value)*)? ")"
 
 collectionAccess -> (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
 collectionCreate -> ((functionCall | NUMBER | collectionAccess) "..." (functionCall | NUMBER | collectionAccess))
