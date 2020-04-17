@@ -13,7 +13,7 @@ parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
 arguments -> "(" (value (" " value)*)? ")"
 
 collectionAccess -> (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
-collectionCreate -> ((functionCall | NUMBER | collectionAccess) "..." (functionCall | NUMBER | collectionAccess))
+collectionCreate -> ((functionCall | NUMBER | collectionAccess | IDENTIFIER) "..." (functionCall | NUMBER | collectionAccess | IDENTIFIER))
  | ("[" (value ":" value)* | (value)* "]") ;
 
 block -> "{" expression* "}" ;
