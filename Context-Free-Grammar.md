@@ -4,7 +4,7 @@ Parse (mentally) the below CFG like a regular expression.
 program -> expression* EOF;
 expression -> definition | value ";" ;
 
-value -> functionCall | primary | operation | IDENTIFIER | function | collectionAccess | collectionCreate;
+value -> primary | operation | IDENTIFIER | function | functionCall | collectionAccess | collectionCreate;
 
 definition -> IDENTIFIER value ";" ;
 functionCall -> (IDENTIFIER | function) arguments ;
