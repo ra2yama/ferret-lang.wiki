@@ -18,6 +18,17 @@ Since the language supports first class functions, there has to be an IValue fun
 
 Sequences always return the IValue of the last IExpression in their list.
 
+**NOTE:** FunctionCall arguments are evaluated eagerly (which might change in the future). This might produce some strange side effects when calling functions in if functions for example.
+
+```
+if (true print("yes") print("no")); # will print both yes and no, because functioncall arguments are evaluated eagerly, before the if condition is even considered
+
+# the correct way to do it would be:
+
+if (true {print("yes")} {print("no")}); # this wraps both the true and false case in generic functions, which get called by the if function
+```
+
+
 # **TODO:**
 
 ~~change eval return type to an IValue~~ \
