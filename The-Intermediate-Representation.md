@@ -16,6 +16,8 @@ This interface extends IExpression and accounts for everything that represents a
 # **Sequence, Function, and FunctionCall**
 Since the language supports first class functions, there has to be an IValue function that evaluates to itself. That's what the Function class serves as. FunctionCalls serve to run the function bodies, passing them the appropriate arguments through a separate call() method. The bodies are stored as Sequences, which only inherit IExpression (and not IValue), and represent a sequence of expressions.
 
+Generic functions are always created with `{}`
+
 Sequences always return the IValue of the last IExpression in their list.
 
 **NOTE:** FunctionCall arguments are evaluated eagerly (which might change in the future). This might produce some strange side effects when calling functions in if functions for example.
