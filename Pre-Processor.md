@@ -1,0 +1,1 @@
+In the future, I'm hoping to have a pre-processor that will allow for some macro functionality.
