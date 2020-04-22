@@ -1,1 +1,1 @@
-Welcome to the ferret-lang wiki! Held here is a collection of text describing the language itself with some explanations as to the Java implementation.
+Welcome to the ferret-lang wiki! Held here is a collection of text describing the language itself with some explanations of the Java implementation. Eventually, I'm hoping to create an implementation in C using a VM, which I'm hoping will be more informative and efficient.
