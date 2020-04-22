@@ -190,4 +190,4 @@ True operators:
   `add (string value map) -> list`
     MUTATES the given list by adding the given value to the end
 # **Loops**
-tbd (recusion for now)
+tbd (rercusion for now)
