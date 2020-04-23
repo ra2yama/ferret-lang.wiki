@@ -13,7 +13,7 @@ value -> primary
        | collectionAccess 
        | collectionCreate;
 
-definition -> collectionAccess value ";" ;
+definition -> collectionAccess collectionAccess ";" ;
 functionCall -> (IDENTIFIER | function) arguments ;
 function -> ("(" parameters? ")" ">")? block ;
 parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
