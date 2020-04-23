@@ -13,13 +13,13 @@ value -> primary
        | collectionAccess 
        | collectionCreate;
 
-definition -> (IDENTIFIER | collectionAccess) value ";" ;
+definition -> collectionAccess value ";" ;
 functionCall -> (IDENTIFIER | function) arguments ;
 function -> ("(" parameters? ")" ">")? block ;
 parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
 arguments -> "(" (value (" " value)*)? ")"
 
-collectionAccess -> (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
+collectionAccess -> IDENTIFIER | (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
 collectionCreate -> ((functionCall | NUMBER | collectionAccess | IDENTIFIER) "..." (functionCall | NUMBER | collectionAccess | IDENTIFIER)) 
 | ("[" (value ":" value)* | (value)* "]") ;
 
