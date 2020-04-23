@@ -20,12 +20,11 @@ parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
 arguments -> "(" (value (" " value)*)? ")"
 
 collectionAccess -> IDENTIFIER | (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
-collectionCreate -> ((functionCall | NUMBER | collectionAccess | IDENTIFIER) "..." (functionCall | NUMBER | collectionAccess | IDENTIFIER)) 
-| ("[" (value ":" value)* | (value)* "]") ;
+collectionCreate -> value ("..." value)? | ("[" (value ":" value)* | (value)* "]") ;
 
 block -> "{" expression* "}" ;
 
-operation -> collectionInsert ";" ;
+operation -> collectionCreate;
 primary -> BOOLEAN 
          | NUMBER 
          | STRING 
