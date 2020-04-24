@@ -20,7 +20,7 @@ parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
 arguments -> "(" (value (" " value)*)? ")"
 
 
-collectionInsert -> collectionCreate "<" (collectionAccess)? "<" collectionAccess ;
+collectionInsert -> collectionCreate ("<" (collectionAccess)? "<" collectionAccess)? ;
 collectionCreate -> "[" collectionAccess* "]" | value ("..." value)? ;
 collectionAccess -> collectionCreate (":" collectionAccess)? ;
 
