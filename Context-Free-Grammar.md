@@ -21,8 +21,8 @@ arguments -> "(" (value (" " value)*)? ")"
 
 
 collectionInsert -> collectionCreate "<<" collectionAccess ;
-collectionCreate -> "[" collectionAccess* "]" | value ("..." value)?
-collectionAccess -> collectionCreate (":" collectionAccess)?
+collectionCreate -> "[" collectionAccess* "]" | value ("..." value)? ;
+collectionAccess -> collectionCreate (":" collectionAccess)? ;
 
 block -> "{" expression* "}" ;
 
