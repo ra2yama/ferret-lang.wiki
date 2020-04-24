@@ -19,8 +19,10 @@ function -> ("(" parameters? ")" ">")? block ;
 parameters -> "(" (IDENTIFIER (" " IDENTIFIER)*)? ")"
 arguments -> "(" (value (" " value)*)? ")"
 
-collectionAccess -> IDENTIFIER | (IDENTIFIER | collectionCreate) ":" (NUMBER | value) ;
-collectionCreate -> value ("..." value)? | ("[" (value ":" value)* | (value)* "]") ;
+
+collectionInsert -> collectionCreate "<<" collectionAccess ;
+collectionCreate -> "[" collectionAccess* "]" | value ("..." value)?
+collectionAccess -> collectionCreate (":" collectionAccess)?
 
 block -> "{" expression* "}" ;
 
