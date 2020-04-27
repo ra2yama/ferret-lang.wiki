@@ -165,29 +165,10 @@ True operators:
   `list << value` # adds to a list or map
     e.g.
     `[1 2] << 3 # -> [1 2 3]`
-
-  `and (boolean boolean...) -> boolean`
-    returns true if both expressions return true
-  
-  `or (boolean boolean...) -> boolean`
-    returns true if any expression is true
-
-  `not (boolean) -> boolean`
-    returns the opposite of the given boolean
-
-  `++ (number) -> number`
-    returns the given number + 1
-
-  `-- (number) -> number`
-    returns the given umber - 1
+  `value...value` -> makes a list incrementing from the first to the second value.
 
   `print (string) -> void`
     prints the given string to the java console
 
-  `add (value list) -> list`
-    MUTATES the given list by adding the given value to the end
-  
-  `add (string value map) -> list`
-    MUTATES the given list by adding the given value to the end
 # **Loops**
 tbd (recursion for now)
