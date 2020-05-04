@@ -1,5 +1,5 @@
 # **Whitespace and Line Endings**
-White space is ignored for the most part. All statements must end with a semicolon (`;`). Line breaks will also be interpreted as the end of a statement unless they are on the inside of a separator (`{}[]()`), in which case they will be ignored.
+White space is ignored for the most part. All statements must end with a semicolon (`;`). Line breaks will not be interpreted as the end of a statement unless they are on the inside of a separator (`{}[]()`), in which case they will be ignored.
 
 # **Identifiers**
 Identifiers follow the pattern `[a-zA-Z|+|\\-|*|/|<|>|&|=|!|^|@]` as an initial character, whereafter they can also include numbers.
