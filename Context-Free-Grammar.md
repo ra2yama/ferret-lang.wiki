@@ -1,6 +1,8 @@
-Parse (mentally) the below CFG like a regular expression.
+Parsing uses the recursive descent algorithm.
 
 ```
+The CFG syntax is similar to a regular expression
+
 program -> expression* EOF;
 expression -> definition 
             | value ";" ;
